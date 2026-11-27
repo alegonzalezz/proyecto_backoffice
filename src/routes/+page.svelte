@@ -14,18 +14,46 @@
 	<p>Gestión interna de empleados, clientes y herramientas.</p>
 </section>
 
+{#if data.dbError}
+	<div class="alert-error" role="alert">
+		{data.dbError}
+	</div>
+{/if}
+
 <div class="grid-cards">
 	<a href={resolve('/empleados')} class="nav-card">
-		<h2>Empleados</h2>
+		<div class="card-top">
+			<h2>Empleados</h2>
+			{#if data.resumen}
+				<span class="stat-badge">{data.resumen.empleados}</span>
+			{/if}
+		</div>
 		<p>Alta, edición, baja lógica y herramientas asignadas.</p>
 	</a>
 	<a href={resolve('/clientes')} class="nav-card">
-		<h2>Clientes</h2>
+		<div class="card-top">
+			<h2>Clientes</h2>
+			{#if data.resumen}
+				<span class="stat-badge">{data.resumen.clientes}</span>
+			{/if}
+		</div>
 		<p>Administración de clientes, CUIT y datos de contacto.</p>
 	</a>
 	<a href={resolve('/herramientas')} class="nav-card">
-		<h2>Herramientas</h2>
-		<p>Inventario, asignaciones a empleados e historial de devoluciones.</p>
+		<div class="card-top">
+			<h2>Herramientas</h2>
+			{#if data.resumen}
+				<span class="stat-badge">{data.resumen.herramientas}</span>
+			{/if}
+		</div>
+		<p>
+			{#if data.resumen}
+				{data.resumen.herramientasDisponibles} disponibles · {data.resumen.herramientasAsignadas}
+				asignadas
+			{:else}
+				Inventario, asignaciones a empleados e historial de devoluciones.
+			{/if}
+		</p>
 	</a>
 </div>
 

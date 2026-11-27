@@ -57,11 +57,11 @@
 **Listo cuando:** el esquema está aplicado, el seed cargado y las tablas no son accesibles con la `anon` key.
 
 ## Fase 2 – Capa de datos en el servidor
-- [ ] Cliente de Supabase solo en `$lib/server`, creado por request con las credenciales de `platform.env`
-- [ ] Repositorios por entidad (list, get, create, update, soft delete)
-- [ ] Paginación y búsqueda en servidor
-- [ ] Validación de entradas (zod) y manejo de errores
-- [ ] Verificación de que no se filtran secretos al bundle del cliente
+- [x] Cliente de Supabase solo en `$lib/server`, creado por request con las credenciales de `platform.env`
+- [x] Repositorios por entidad (list, get, create, update, soft delete)
+- [x] Paginación y búsqueda en servidor
+- [x] Validación de entradas (zod) y manejo de errores
+- [x] Verificación de que no se filtran secretos al bundle del cliente
 
 **Listo cuando:** las funciones de datos devuelven resultados correctos usando `.dev.vars` en local.
 

@@ -159,6 +159,41 @@ a {
 	font-size: 1.1rem;
 }
 
+.card-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-bottom: 0.35rem;
+}
+
+.card-top h2 {
+	margin: 0;
+}
+
+.stat-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2rem;
+	padding: 0.15rem 0.6rem;
+	border-radius: 9999px;
+	background-color: var(--color-primary-soft);
+	color: var(--color-primary);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.alert-error {
+	margin-bottom: 1.25rem;
+	padding: 0.85rem 1rem;
+	border-radius: var(--radius);
+	border: 1px solid #fecaca;
+	background-color: #fef2f2;
+	color: #991b1b;
+	font-size: 0.925rem;
+}
+
 .nav-card p {
 	margin: 0;
 	font-size: 0.9rem;
