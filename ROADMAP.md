@@ -66,12 +66,12 @@
 **Listo cuando:** las funciones de datos devuelven resultados correctos usando `.dev.vars` en local.
 
 ## Fase 3 – CRUD de las tres entidades
-- [ ] Empleados: listado con búsqueda/paginación, alta, edición, baja lógica, detalle
-- [ ] Clientes: ídem
-- [ ] Herramientas: ídem, más asignar y devolver
-- [ ] Detalle de empleado con sus herramientas asignadas, e historial por herramienta
-- [ ] Mutaciones con form actions (funcionan sin JS)
-- [ ] Estados vacíos, mensajes de error y confirmación de borrado en español
+- [x] Empleados: listado con búsqueda/paginación, alta, edición, baja lógica, detalle
+- [x] Clientes: ídem
+- [x] Herramientas: ídem, más asignar y devolver
+- [x] Detalle de empleado con sus herramientas asignadas, e historial por herramienta
+- [x] Mutaciones con form actions (funcionan sin JS)
+- [x] Estados vacíos, mensajes de error y confirmación de borrado en español
 
 **Listo cuando:** se puede operar todo el flujo de punta a punta en local y en el Worker desplegado.
 
