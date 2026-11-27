@@ -90,12 +90,12 @@
 
 ## Fase 5 – Hardening y despliegue
 - [x] Cargar secrets con `wrangler secret put`
-- [ ] Headers de seguridad (CSP, X-Frame-Options, etc.)
-- [ ] Protección CSRF de SvelteKit activa
-- [ ] Verificar que `workers.dev` está deshabilitado
-- [ ] Revisar tamaño del bundle frente al límite de 3 MB
-- [ ] Revisar CPU por request frente al límite de 10 ms
-- [ ] README con puesta en marcha, variables, despliegue y reactivación de Supabase
+- [x] Headers de seguridad (CSP, X-Frame-Options, etc.)
+- [x] Protección CSRF de SvelteKit activa
+- [x] Verificar que `workers.dev` está deshabilitado
+- [x] Revisar tamaño del bundle frente al límite de 3 MB
+- [x] Revisar CPU por request frente al límite de 10 ms
+- [x] README con puesta en marcha, variables, despliegue y reactivación de Supabase
 
 **Listo cuando:** la app está en producción en el dominio, protegida por Access, sin exposición directa.
 
