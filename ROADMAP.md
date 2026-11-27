@@ -45,14 +45,14 @@
 **Listo cuando:** `npm run dev` levanta y se despliega un "hola mundo" SSR con `wrangler deploy`.
 
 ## Fase 1 – Supabase y esquema
-- [ ] Crear el proyecto en Supabase (región São Paulo)
-- [ ] Migraciones SQL versionadas en `supabase/migrations/`
-- [ ] Tablas: `empleados`, `clientes`, `herramientas`, `asignaciones`
-- [ ] Constraints: CUIT y email únicos, enums de estado, claves foráneas
-- [ ] Índices para búsqueda y filtros
-- [ ] Trigger de `updated_at`
-- [ ] RLS activado en todas las tablas, sin policies públicas
-- [ ] Seed con datos ficticios en español
+- [x] Crear el proyecto en Supabase (región São Paulo)
+- [x] Migraciones SQL versionadas en `supabase/migrations/`
+- [x] Tablas: `empleados`, `clientes`, `herramientas`, `asignaciones`
+- [x] Constraints: CUIT y email únicos, enums de estado, claves foráneas
+- [x] Índices para búsqueda y filtros
+- [x] Trigger de `updated_at`
+- [x] RLS activado en todas las tablas, sin policies públicas
+- [x] Seed con datos ficticios en español
 
 **Listo cuando:** el esquema está aplicado, el seed cargado y las tablas no son accesibles con la `anon` key.
 
