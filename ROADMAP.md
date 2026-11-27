@@ -109,6 +109,12 @@
 
 **Listo cuando:** se pueden ver y navegar semanas, cargar citas con uno o varios empleados, bloquear solapamientos del mismo empleado y gestionar estados/comentarios/observaciones en local y en producción.
 
+## Fase 7 – Menú lateral, horas semanales en clientes y salario en empleados
+- [x] Menú lateral izquierdo con 3 botones de control (Expandir / Minimizar solo íconos / Ocultar) y persistencia local
+- [x] Clientes: dirección visible en listado/detalle y nuevo campo `horas_semanales` (0 a 168 hs/sem) con migración SQL y validación Zod
+- [x] Empleados: nuevo campo `salario` en pesos argentinos (ARS) con migración SQL, validación Zod y formato monetario `es-AR`
+- [x] Tests unitarios de validación y formateo
+
 ## Más adelante (fuera de alcance por ahora)
 - Auditoría de cambios (quién creó o modificó)
 - Roles y permisos

@@ -81,6 +81,23 @@ export const estadoEmpleadoSchema = z.enum(['activo', 'inactivo', 'licencia'], {
 	message: 'El estado del empleado debe ser activo, inactivo o licencia.'
 });
 
+const numericField = (label: string, min: number, max: number) =>
+	z.preprocess(
+		(val) => {
+			if (typeof val === 'string') {
+				const trimmed = val.trim().replace(',', '.');
+				if (trimmed === '') return Number.NaN;
+				return Number(trimmed);
+			}
+			return val;
+		},
+		z
+			.number({ message: `${label} debe ser un número válido.` })
+			.finite(`${label} debe ser un número válido.`)
+			.min(min, `${label} debe ser mayor o igual a ${min}.`)
+			.max(max, `${label} no puede superar ${max}.`)
+	);
+
 export const empleadoCreateSchema = z.object({
 	nombre: nonEmptyText('El nombre', 120),
 	apellido: nonEmptyText('El apellido', 120),
@@ -88,6 +105,7 @@ export const empleadoCreateSchema = z.object({
 	puesto: nonEmptyText('El puesto', 120),
 	area: nonEmptyText('El área', 120),
 	fecha_ingreso: isoDateSchema('La fecha de ingreso'),
+	salario: numericField('El salario', 0, 9999999999.99).default(0),
 	estado: estadoEmpleadoSchema.default('activo')
 });
 
@@ -134,6 +152,7 @@ export const clienteCreateSchema = z.object({
 	email: emailSchema,
 	telefono: optionalText('El teléfono', 60),
 	direccion: optionalText('La dirección', 240),
+	horas_semanales: numericField('Las horas semanales', 0, 168).default(0),
 	estado: estadoClienteSchema.default('activo')
 });
 

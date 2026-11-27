@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import ConfirmDelete from '#lib/components/ConfirmDelete.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { formatDateTime } from '#lib/format.ts';
+	import { formatDateTime, formatHorasSemanales } from '#lib/format.ts';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -68,6 +68,10 @@
 			<div class="detail-item">
 				<dt>Dirección</dt>
 				<dd>{data.cliente.direccion ?? '—'}</dd>
+			</div>
+			<div class="detail-item">
+				<dt>Horas semanales a cumplir</dt>
+				<dd>{formatHorasSemanales(data.cliente.horas_semanales)}</dd>
 			</div>
 			<div class="detail-item">
 				<dt>Fecha de alta</dt>

@@ -43,3 +43,23 @@ const ESTADO_META: Record<string, { label: string; variant: BadgeVariant }> = {
 export function getEstadoMeta(estado: string): { label: string; variant: BadgeVariant } {
 	return ESTADO_META[estado] ?? { label: estado, variant: 'neutral' };
 }
+
+export function formatARS(amount: number | null | undefined): string {
+	if (amount === null || amount === undefined || Number.isNaN(Number(amount))) return '—';
+	return new Intl.NumberFormat('es-AR', {
+		style: 'currency',
+		currency: 'ARS',
+		minimumFractionDigits: 0,
+		maximumFractionDigits: 2
+	}).format(Number(amount));
+}
+
+export function formatHorasSemanales(horas: number | null | undefined): string {
+	if (horas === null || horas === undefined || Number.isNaN(Number(horas))) return '—';
+	const num = Number(horas);
+	const formatted = new Intl.NumberFormat('es-AR', {
+		minimumFractionDigits: 0,
+		maximumFractionDigits: 2
+	}).format(num);
+	return `${formatted} ${num === 1 ? 'hora' : 'horas'}/sem`;
+}

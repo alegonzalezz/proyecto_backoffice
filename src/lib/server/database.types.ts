@@ -11,6 +11,7 @@ export type Empleado = {
 	puesto: string;
 	area: string;
 	fecha_ingreso: string;
+	salario: number;
 	estado: EstadoEmpleado;
 	created_at: string;
 	updated_at: string;
@@ -25,6 +26,7 @@ export type Cliente = {
 	email: string;
 	telefono: string | null;
 	direccion: string | null;
+	horas_semanales: number;
 	estado: EstadoCliente;
 	created_at: string;
 	updated_at: string;
@@ -108,6 +110,7 @@ export type Database = {
 					puesto: string;
 					area: string;
 					fecha_ingreso: string;
+					salario?: number;
 					estado?: EstadoEmpleado;
 					created_at?: string;
 					updated_at?: string;
@@ -121,6 +124,7 @@ export type Database = {
 					puesto?: string;
 					area?: string;
 					fecha_ingreso?: string;
+					salario?: number;
 					estado?: EstadoEmpleado;
 					created_at?: string;
 					updated_at?: string;
@@ -138,6 +142,7 @@ export type Database = {
 					email: string;
 					telefono?: string | null;
 					direccion?: string | null;
+					horas_semanales?: number;
 					estado?: EstadoCliente;
 					created_at?: string;
 					updated_at?: string;
@@ -151,6 +156,7 @@ export type Database = {
 					email?: string;
 					telefono?: string | null;
 					direccion?: string | null;
+					horas_semanales?: number;
 					estado?: EstadoCliente;
 					created_at?: string;
 					updated_at?: string;

@@ -12,6 +12,7 @@
 		puesto: form?.values?.puesto ?? '',
 		area: form?.values?.area ?? '',
 		fecha_ingreso: form?.values?.fecha_ingreso ?? todayBuenosAiresInput(),
+		salario: form?.values?.salario ?? '0',
 		estado: form?.values?.estado ?? 'activo'
 	});
 </script>
@@ -98,6 +99,25 @@
 			/>
 			{#if form?.fieldErrors?.fecha_ingreso}
 				<p class="field-error">{form.fieldErrors.fecha_ingreso[0]}</p>
+			{/if}
+		</div>
+
+		<div class="field">
+			<label for="salario">Salario mensual (ARS) *</label>
+			<input
+				id="salario"
+				name="salario"
+				type="number"
+				step="0.01"
+				min="0"
+				class="input"
+				required
+				placeholder="Ej: 1500000"
+				value={values.salario}
+			/>
+			<span class="field-hint">Monto en pesos argentinos (ARS).</span>
+			{#if form?.fieldErrors?.salario}
+				<p class="field-error">{form.fieldErrors.salario[0]}</p>
 			{/if}
 		</div>
 

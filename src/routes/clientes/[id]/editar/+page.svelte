@@ -11,6 +11,7 @@
 		email: form?.values?.email ?? data.cliente.email,
 		telefono: form?.values?.telefono ?? data.cliente.telefono ?? '',
 		direccion: form?.values?.direccion ?? data.cliente.direccion ?? '',
+		horas_semanales: form?.values?.horas_semanales ?? String(data.cliente.horas_semanales ?? 0),
 		estado: form?.values?.estado ?? data.cliente.estado
 	});
 </script>
@@ -103,6 +104,25 @@
 			</select>
 			{#if form?.fieldErrors?.estado}
 				<p class="field-error">{form.fieldErrors.estado[0]}</p>
+			{/if}
+		</div>
+
+		<div class="field">
+			<label for="horas_semanales">Horas semanales a cumplir *</label>
+			<input
+				id="horas_semanales"
+				name="horas_semanales"
+				type="number"
+				step="0.5"
+				min="0"
+				max="168"
+				class="input"
+				required
+				value={values.horas_semanales}
+			/>
+			<span class="field-hint">Cantidad de horas por semana comprometidas (0 a 168).</span>
+			{#if form?.fieldErrors?.horas_semanales}
+				<p class="field-error">{form.fieldErrors.horas_semanales[0]}</p>
 			{/if}
 		</div>
 

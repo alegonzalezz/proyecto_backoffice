@@ -15,6 +15,7 @@ export const actions: Actions = {
 			puesto: getFormString(formData, 'puesto'),
 			area: getFormString(formData, 'area'),
 			fecha_ingreso: getFormString(formData, 'fecha_ingreso'),
+			salario: getFormString(formData, 'salario') || '0',
 			estado: getFormString(formData, 'estado') || 'activo'
 		};
 

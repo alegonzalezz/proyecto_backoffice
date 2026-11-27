@@ -15,6 +15,7 @@ export const actions: Actions = {
 			email: getFormString(formData, 'email'),
 			telefono: getFormString(formData, 'telefono'),
 			direccion: getFormString(formData, 'direccion'),
+			horas_semanales: getFormString(formData, 'horas_semanales') || '0',
 			estado: getFormString(formData, 'estado') || 'activo'
 		};
 

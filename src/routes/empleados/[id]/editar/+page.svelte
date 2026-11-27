@@ -11,6 +11,7 @@
 		puesto: form?.values?.puesto ?? data.empleado.puesto,
 		area: form?.values?.area ?? data.empleado.area,
 		fecha_ingreso: form?.values?.fecha_ingreso ?? data.empleado.fecha_ingreso,
+		salario: form?.values?.salario ?? String(data.empleado.salario ?? 0),
 		estado: form?.values?.estado ?? data.empleado.estado
 	});
 </script>
@@ -102,6 +103,24 @@
 			/>
 			{#if form?.fieldErrors?.fecha_ingreso}
 				<p class="field-error">{form.fieldErrors.fecha_ingreso[0]}</p>
+			{/if}
+		</div>
+
+		<div class="field">
+			<label for="salario">Salario mensual (ARS) *</label>
+			<input
+				id="salario"
+				name="salario"
+				type="number"
+				step="0.01"
+				min="0"
+				class="input"
+				required
+				value={values.salario}
+			/>
+			<span class="field-hint">Monto en pesos argentinos (ARS).</span>
+			{#if form?.fieldErrors?.salario}
+				<p class="field-error">{form.fieldErrors.salario[0]}</p>
 			{/if}
 		</div>
 

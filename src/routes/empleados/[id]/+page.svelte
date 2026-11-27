@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import ConfirmDelete from '#lib/components/ConfirmDelete.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { formatDate, formatDateTime, todayBuenosAiresInput } from '#lib/format.ts';
+	import { formatARS, formatDate, formatDateTime, todayBuenosAiresInput } from '#lib/format.ts';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -65,6 +65,10 @@
 			<div class="detail-item">
 				<dt>Área</dt>
 				<dd>{data.empleado.area}</dd>
+			</div>
+			<div class="detail-item">
+				<dt>Salario mensual (ARS)</dt>
+				<dd class="mono">{formatARS(data.empleado.salario)}</dd>
 			</div>
 			<div class="detail-item">
 				<dt>Fecha de ingreso</dt>

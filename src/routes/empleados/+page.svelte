@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import Pagination from '#lib/components/Pagination.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
-	import { formatDate } from '#lib/format.ts';
+	import { formatARS, formatDate } from '#lib/format.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -74,6 +74,7 @@
 					<th>Email</th>
 					<th>Puesto</th>
 					<th>Área</th>
+					<th>Salario (ARS)</th>
 					<th>Ingreso</th>
 					<th>Estado</th>
 					<th>Acciones</th>
@@ -90,6 +91,7 @@
 						<td class="cell-muted">{empleado.email}</td>
 						<td>{empleado.puesto}</td>
 						<td>{empleado.area}</td>
+						<td class="mono">{formatARS(empleado.salario)}</td>
 						<td>{formatDate(empleado.fecha_ingreso)}</td>
 						<td><StatusBadge estado={empleado.estado} /></td>
 						<td class="cell-actions">

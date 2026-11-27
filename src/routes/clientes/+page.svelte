@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import Pagination from '#lib/components/Pagination.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
+	import { formatHorasSemanales } from '#lib/format.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -70,9 +71,9 @@
 				<tr>
 					<th>Razón social</th>
 					<th>CUIT</th>
+					<th>Dirección</th>
+					<th>Horas sem.</th>
 					<th>Contacto</th>
-					<th>Email</th>
-					<th>Teléfono</th>
 					<th>Estado</th>
 					<th>Acciones</th>
 				</tr>
@@ -86,9 +87,12 @@
 							</a>
 						</td>
 						<td class="mono">{cliente.cuit}</td>
-						<td>{cliente.contacto}</td>
-						<td class="cell-muted">{cliente.email}</td>
-						<td class="cell-muted">{cliente.telefono ?? '—'}</td>
+						<td class="cell-muted">{cliente.direccion ?? '—'}</td>
+						<td>{formatHorasSemanales(cliente.horas_semanales)}</td>
+						<td>
+							<div>{cliente.contacto}</div>
+							<div class="cell-muted">{cliente.email}</div>
+						</td>
 						<td><StatusBadge estado={cliente.estado} /></td>
 						<td class="cell-actions">
 							<a

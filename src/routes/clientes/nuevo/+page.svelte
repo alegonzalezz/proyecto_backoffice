@@ -11,6 +11,7 @@
 		email: form?.values?.email ?? '',
 		telefono: form?.values?.telefono ?? '',
 		direccion: form?.values?.direccion ?? '',
+		horas_semanales: form?.values?.horas_semanales ?? '0',
 		estado: form?.values?.estado ?? 'activo'
 	});
 </script>
@@ -112,9 +113,35 @@
 			{/if}
 		</div>
 
+		<div class="field">
+			<label for="horas_semanales">Horas semanales a cumplir *</label>
+			<input
+				id="horas_semanales"
+				name="horas_semanales"
+				type="number"
+				step="0.5"
+				min="0"
+				max="168"
+				class="input"
+				required
+				value={values.horas_semanales}
+			/>
+			<span class="field-hint">Cantidad de horas por semana comprometidas (0 a 168).</span>
+			{#if form?.fieldErrors?.horas_semanales}
+				<p class="field-error">{form.fieldErrors.horas_semanales[0]}</p>
+			{/if}
+		</div>
+
 		<div class="field field-full">
 			<label for="direccion">Dirección</label>
-			<input id="direccion" name="direccion" type="text" class="input" value={values.direccion} />
+			<input
+				id="direccion"
+				name="direccion"
+				type="text"
+				class="input"
+				placeholder="Ej: Av. Corrientes 1250, CABA"
+				value={values.direccion}
+			/>
 			{#if form?.fieldErrors?.direccion}
 				<p class="field-error">{form.fieldErrors.direccion[0]}</p>
 			{/if}
