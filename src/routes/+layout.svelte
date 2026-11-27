@@ -3,8 +3,9 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import type { Snippet } from 'svelte';
+	import type { LayoutData } from './$types';
 
-	let { children }: { children: Snippet } = $props();
+	let { children, data }: { children: Snippet; data: LayoutData } = $props();
 
 	const navItems = [
 		{ href: '/empleados', label: 'Empleados' },
@@ -32,6 +33,13 @@
 					</a>
 				{/each}
 			</nav>
+			{#if data.userEmail}
+				<div class="user-bar">
+					<span class="user-email" title={data.userEmail}>{data.userEmail}</span>
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href="/cdn-cgi/access/logout" rel="external" class="logout-link">Salir</a>
+				</div>
+			{/if}
 		</div>
 	</header>
 

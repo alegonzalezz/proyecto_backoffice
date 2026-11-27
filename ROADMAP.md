@@ -77,19 +77,19 @@
 
 ## Fase 4 – Cloudflare Access y sesión hasta medianoche
 - [x] Dominio/subdominio apuntando al Worker (custom domain) — `backoffice.solsoftgonzalez.com.ar`
-- [ ] Aplicación de Access sobre ese hostname
-- [ ] Método de login: one-time PIN
-- [ ] Política Allow con la lista explícita de emails
-- [ ] Duración de sesión de Access: 24 h
-- [ ] En `hooks.server.ts`: validar la firma del JWT de Access (JWKS del team domain y `aud`)
-- [ ] Rechazar requests sin JWT válido
-- [ ] Regla de medianoche: si el día de `iat` en Buenos Aires ≠ hoy, redirigir al logout de Access (`/cdn-cgi/access/logout`)
-- [ ] Probar el flujo con un email que reenvía a Gmail (llegada del PIN, spam, vencimiento)
+- [x] Aplicación de Access sobre ese hostname
+- [x] Método de login: one-time PIN
+- [x] Política Allow con la lista explícita de emails
+- [x] Duración de sesión de Access: 24 h
+- [x] En `hooks.server.ts`: validar la firma del JWT de Access (JWKS del team domain y `aud`)
+- [x] Rechazar requests sin JWT válido
+- [x] Regla de medianoche: si el día de `iat` en Buenos Aires ≠ hoy, redirigir al logout de Access (`/cdn-cgi/access/logout`)
+- [x] Probar el flujo con un email que reenvía a Gmail (llegada del PIN, spam, vencimiento)
 
 **Listo cuando:** un usuario no listado no entra, uno listado sí, y la sesión iniciada hoy deja de servir al día siguiente (probado con un reloj simulado).
 
 ## Fase 5 – Hardening y despliegue
-- [ ] Cargar secrets con `wrangler secret put`
+- [x] Cargar secrets con `wrangler secret put`
 - [ ] Headers de seguridad (CSP, X-Frame-Options, etc.)
 - [ ] Protección CSRF de SvelteKit activa
 - [ ] Verificar que `workers.dev` está deshabilitado

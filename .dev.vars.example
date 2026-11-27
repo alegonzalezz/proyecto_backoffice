@@ -1,3 +1,11 @@
 # Credenciales de Supabase (solo servidor, nunca exponer al cliente)
 SUPABASE_URL="https://tu-proyecto.supabase.co"
 SUPABASE_SERVICE_ROLE_KEY="tu-service-role-key"
+
+# Cloudflare Access (Zero Trust)
+CF_ACCESS_TEAM_DOMAIN="https://tu-team.cloudflareaccess.com"
+CF_ACCESS_AUD="tu-application-audience-tag"
+
+# Solo para desarrollo local (ignorado completamente en producción)
+DEV_BYPASS_ACCESS="true"
+DEV_USER_EMAIL="dev@solsoftgonzalez.com.ar"

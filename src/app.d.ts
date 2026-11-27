@@ -4,12 +4,21 @@ declare global {
 		interface Env {
 			SUPABASE_URL?: string;
 			SUPABASE_SERVICE_ROLE_KEY?: string;
+			CF_ACCESS_TEAM_DOMAIN?: string;
+			CF_ACCESS_AUD?: string;
+			DEV_BYPASS_ACCESS?: string;
+			DEV_USER_EMAIL?: string;
 		}
 	}
 
 	namespace App {
 		// interface Error {}
-		// interface Locals {}
+		interface Locals {
+			user?: {
+				email: string;
+				iat: number;
+			};
+		}
 		// interface PageData {}
 		// interface PageState {}
 		interface Platform {

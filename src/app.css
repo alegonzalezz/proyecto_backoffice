@@ -116,6 +116,33 @@ a {
 	color: var(--color-primary);
 }
 
+.user-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.85rem;
+	color: var(--color-text-muted);
+}
+
+.user-email {
+	max-width: 220px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.logout-link {
+	padding: 0.3rem 0.65rem;
+	border-radius: var(--radius);
+	border: 1px solid var(--color-border-strong);
+	color: var(--color-text);
+	font-weight: 500;
+}
+
+.logout-link:hover {
+	background-color: var(--color-bg);
+}
+
 .main-content {
 	flex: 1;
 	width: 100%;
