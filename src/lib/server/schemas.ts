@@ -200,6 +200,131 @@ export const asignacionListParamsSchema = baseListParamsSchema.extend({
 	soloActivas: z.coerce.boolean().optional()
 });
 
+// ============================================================================
+// Citas (calendario semanal)
+// ============================================================================
+
+export const estadoCitaSchema = z.enum(['pendiente', 'finalizada', 'suspendida'], {
+	message: 'El estado de la cita debe ser pendiente, finalizada o suspendida.'
+});
+
+const HALF_HOUR_TIME_REGEX = /^([01]\d|2[0-3]):(00|30)(?::00)?$/;
+
+function normalizeHalfHourTime(value: string): string {
+	const match = HALF_HOUR_TIME_REGEX.exec(value.trim());
+	if (!match) return value.trim();
+	return `${match[1]}:${match[2]}`;
+}
+
+function halfHourToMinutes(hhmm: string): number {
+	const [h, m] = hhmm.split(':').map(Number);
+	return h * 60 + m;
+}
+
+const horaInicioCitaSchema = z
+	.string()
+	.trim()
+	.transform(normalizeHalfHourTime)
+	.refine((v) => {
+		if (!HALF_HOUR_TIME_REGEX.test(v)) return false;
+		const mins = halfHourToMinutes(v);
+		return mins >= 7 * 60 && mins <= 20 * 60 + 30;
+	}, 'La hora de inicio debe estar entre 07:00 y 20:30 en bloques de 30 minutos.');
+
+const horaFinCitaSchema = z
+	.string()
+	.trim()
+	.transform(normalizeHalfHourTime)
+	.refine((v) => {
+		if (!HALF_HOUR_TIME_REGEX.test(v)) return false;
+		const mins = halfHourToMinutes(v);
+		return mins >= 7 * 60 + 30 && mins <= 21 * 60;
+	}, 'La hora de fin debe estar entre 07:30 y 21:00 en bloques de 30 minutos.');
+
+export const observacionesCitaSchema = z
+	.string()
+	.trim()
+	.max(100, 'Las observaciones no pueden superar los 100 caracteres.')
+	.transform((v) => (v === '' ? null : v))
+	.nullable()
+	.optional();
+
+export const comentarioEstadoCitaSchema = z
+	.string()
+	.trim()
+	.max(500, 'El comentario no puede superar los 500 caracteres.')
+	.transform((v) => (v === '' ? null : v))
+	.nullable()
+	.optional();
+
+const empleadoIdsSchema = z
+	.array(uuidSchema)
+	.min(1, 'Debés seleccionar al menos un empleado para la cita.')
+	.transform((ids) => [...new Set(ids)]);
+
+export const citaCreateSchema = z
+	.object({
+		cliente_id: uuidSchema,
+		empleado_ids: empleadoIdsSchema,
+		fecha: isoDateSchema('La fecha'),
+		hora_inicio: horaInicioCitaSchema,
+		hora_fin: horaFinCitaSchema,
+		observaciones: observacionesCitaSchema
+	})
+	.refine((data) => halfHourToMinutes(data.hora_fin) > halfHourToMinutes(data.hora_inicio), {
+		path: ['hora_fin'],
+		message: 'La hora de fin debe ser posterior a la hora de inicio.'
+	});
+
+export const citaUpdateSchema = z
+	.object({
+		cliente_id: uuidSchema,
+		empleado_ids: empleadoIdsSchema,
+		fecha: isoDateSchema('La fecha'),
+		hora_inicio: horaInicioCitaSchema,
+		hora_fin: horaFinCitaSchema,
+		estado: estadoCitaSchema,
+		comentario_estado: comentarioEstadoCitaSchema,
+		observaciones: observacionesCitaSchema
+	})
+	.refine((data) => halfHourToMinutes(data.hora_fin) > halfHourToMinutes(data.hora_inicio), {
+		path: ['hora_fin'],
+		message: 'La hora de fin debe ser posterior a la hora de inicio.'
+	})
+	.refine(
+		(data) =>
+			data.estado !== 'suspendida' ||
+			(typeof data.comentario_estado === 'string' && data.comentario_estado.trim().length > 0),
+		{
+			path: ['comentario_estado'],
+			message: 'El comentario es obligatorio cuando la cita se marca como suspendida.'
+		}
+	);
+
+export const citaCambiarEstadoSchema = z
+	.object({
+		estado: estadoCitaSchema,
+		comentario_estado: comentarioEstadoCitaSchema,
+		observaciones: observacionesCitaSchema
+	})
+	.refine(
+		(data) =>
+			data.estado !== 'suspendida' ||
+			(typeof data.comentario_estado === 'string' && data.comentario_estado.trim().length > 0),
+		{
+			path: ['comentario_estado'],
+			message: 'El comentario es obligatorio cuando la cita se marca como suspendida.'
+		}
+	);
+
+export const citasSemanaParamsSchema = z.object({
+	fechaDesde: isoDateSchema('La fecha desde'),
+	fechaHasta: isoDateSchema('La fecha hasta'),
+	empleadoId: uuidSchema.optional(),
+	clienteId: uuidSchema.optional(),
+	estado: estadoCitaSchema.optional()
+});
+
 export type EmpleadoCreateInput = z.input<typeof empleadoCreateSchema>;
 export type EmpleadoUpdateInput = z.input<typeof empleadoUpdateSchema>;
 export type EmpleadoListParams = z.input<typeof empleadoListParamsSchema>;
@@ -215,3 +340,8 @@ export type HerramientaListParams = z.input<typeof herramientaListParamsSchema>;
 export type AsignacionCreateInput = z.input<typeof asignacionCreateSchema>;
 export type AsignacionDevolverInput = z.input<typeof asignacionDevolverSchema>;
 export type AsignacionListParams = z.input<typeof asignacionListParamsSchema>;
+
+export type CitaCreateInput = z.input<typeof citaCreateSchema>;
+export type CitaUpdateInput = z.input<typeof citaUpdateSchema>;
+export type CitaCambiarEstadoInput = z.input<typeof citaCambiarEstadoSchema>;
+export type CitasSemanaParams = z.input<typeof citasSemanaParamsSchema>;

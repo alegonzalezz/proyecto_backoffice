@@ -34,7 +34,10 @@ const ESTADO_META: Record<string, { label: string; variant: BadgeVariant }> = {
 	disponible: { label: 'Disponible', variant: 'success' },
 	asignada: { label: 'Asignada', variant: 'info' },
 	mantenimiento: { label: 'Mantenimiento', variant: 'warning' },
-	baja: { label: 'Baja', variant: 'danger' }
+	baja: { label: 'Baja', variant: 'danger' },
+	pendiente: { label: 'Pendiente', variant: 'info' },
+	finalizada: { label: 'Finalizada', variant: 'success' },
+	suspendida: { label: 'Suspendida', variant: 'danger' }
 };
 
 export function getEstadoMeta(estado: string): { label: string; variant: BadgeVariant } {

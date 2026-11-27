@@ -10,8 +10,10 @@
 </svelte:head>
 
 <section class="page-header">
-	<h1>Panel de Backoffice</h1>
-	<p>Gestión interna de empleados, clientes y herramientas.</p>
+	<div>
+		<h1>Panel de Backoffice</h1>
+		<p>Gestión interna de citas, empleados, clientes y herramientas.</p>
+	</div>
 </section>
 
 {#if data.dbError}
@@ -21,6 +23,22 @@
 {/if}
 
 <div class="grid-cards">
+	<a href={resolve('/citas')} class="nav-card">
+		<div class="card-top">
+			<h2>Calendario de citas</h2>
+			{#if data.resumen?.citasSemana}
+				<span class="stat-badge">{data.resumen.citasSemana.total}</span>
+			{/if}
+		</div>
+		<p>
+			{#if data.resumen?.citasSemana}
+				Esta semana · {data.resumen.citasSemana.pendientes}
+				{data.resumen.citasSemana.pendientes === 1 ? 'pendiente' : 'pendientes'}
+			{:else}
+				Agenda semanal de visitas a clientes por cuadrilla (bloques de 30 min).
+			{/if}
+		</p>
+	</a>
 	<a href={resolve('/empleados')} class="nav-card">
 		<div class="card-top">
 			<h2>Empleados</h2>

@@ -659,3 +659,425 @@ a {
 	color: var(--color-text-muted);
 	text-align: center;
 }
+
+/* ============================================================================
+   Calendario semanal de citas (estilo Google Calendar mejorado)
+   ============================================================================ */
+
+.cal-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+	padding: 0.85rem 1.1rem;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 0.75rem;
+	box-shadow: var(--shadow-sm);
+}
+
+.cal-nav-group {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	flex-wrap: wrap;
+}
+
+.cal-week-title {
+	margin: 0 0 0 0.5rem;
+	font-size: 1.05rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--color-text);
+}
+
+.cal-summary {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+	font-size: 0.82rem;
+}
+
+.cal-legend-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.25rem 0.65rem;
+	border-radius: 9999px;
+	font-weight: 600;
+	font-size: 0.8rem;
+}
+
+.cal-legend-pendiente {
+	background-color: #eff6ff;
+	color: #1d4ed8;
+}
+
+.cal-legend-finalizada {
+	background-color: #ecfdf5;
+	color: #15803d;
+}
+
+.cal-legend-suspendida {
+	background-color: #fef2f2;
+	color: #b91c1c;
+}
+
+.cal-dot {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 9999px;
+	display: inline-block;
+}
+
+.cal-dot-pendiente {
+	background-color: #2563eb;
+}
+
+.cal-dot-finalizada {
+	background-color: #16a34a;
+}
+
+.cal-dot-suspendida {
+	background-color: #dc2626;
+}
+
+.cal-scroll {
+	overflow-x: auto;
+	border-radius: 0.85rem;
+	border: 1px solid var(--color-border);
+	background-color: var(--color-surface);
+	box-shadow: 0 4px 16px -4px rgb(15 23 42 / 0.06);
+}
+
+.cal-grid {
+	--cal-gutter: 66px;
+	--slot-h: 32px;
+	min-width: 860px;
+}
+
+.cal-header {
+	display: grid;
+	grid-template-columns: var(--cal-gutter) repeat(7, minmax(0, 1fr));
+	border-bottom: 1px solid var(--color-border);
+	background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+	position: sticky;
+	top: 0;
+	z-index: 5;
+}
+
+.cal-header-gutter {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--color-text-muted);
+	border-right: 1px solid var(--color-border);
+	padding: 0.65rem 0.25rem;
+}
+
+.cal-day-head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.15rem;
+	padding: 0.6rem 0.35rem;
+	border-right: 1px solid var(--color-border);
+	transition: background-color 0.15s ease;
+}
+
+.cal-day-head:last-child {
+	border-right: none;
+}
+
+.cal-day-head.is-weekend {
+	background-color: #f8fafc;
+}
+
+.cal-day-head.is-today {
+	background-color: #eff6ff;
+}
+
+.cal-day-name {
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--color-text-muted);
+}
+
+.cal-day-head.is-today .cal-day-name {
+	color: var(--color-primary);
+}
+
+.cal-day-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.9rem;
+	height: 1.9rem;
+	border-radius: 9999px;
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: var(--color-text);
+}
+
+.cal-day-head.is-today .cal-day-num {
+	background-color: var(--color-primary);
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgb(37 99 235 / 0.35);
+}
+
+.cal-day-count {
+	font-size: 0.7rem;
+	color: var(--color-text-muted);
+	min-height: 1rem;
+}
+
+.cal-body {
+	display: grid;
+	grid-template-columns: var(--cal-gutter) repeat(7, minmax(0, 1fr));
+}
+
+.cal-time-col {
+	border-right: 1px solid var(--color-border);
+	background-color: #fcfdff;
+}
+
+.cal-time-label {
+	height: var(--slot-h);
+	padding: 0.15rem 0.5rem 0 0;
+	text-align: right;
+	font-size: 0.74rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text-muted);
+	border-bottom: 1px dashed #f1f5f9;
+}
+
+.cal-time-label.is-hour {
+	font-weight: 600;
+	color: #475569;
+}
+
+.cal-time-label.is-half {
+	font-size: 0.66rem;
+	color: #94a3b8;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.cal-day-col {
+	position: relative;
+	border-right: 1px solid var(--color-border);
+	background-color: var(--color-surface);
+}
+
+.cal-day-col:last-child {
+	border-right: none;
+}
+
+.cal-day-col.is-weekend {
+	background-color: #fafbfd;
+}
+
+.cal-day-col.is-today {
+	background-color: #fcfdff;
+}
+
+.cal-slot {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	height: var(--slot-h);
+	padding: 0 0.35rem;
+	border-bottom: 1px dashed #f1f5f9;
+	transition: background-color 0.12s ease;
+}
+
+.cal-slot.is-half {
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.cal-slot:hover {
+	background-color: rgb(37 99 235 / 0.08);
+}
+
+.cal-slot-plus {
+	opacity: 0;
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--color-primary);
+	transition: opacity 0.12s ease;
+}
+
+.cal-slot:hover .cal-slot-plus {
+	opacity: 1;
+}
+
+.cal-events-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.cal-event {
+	position: absolute;
+	pointer-events: auto;
+	border-radius: 0.5rem;
+	padding: 0.25rem 0.45rem;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	gap: 0.12rem;
+	border: 1px solid transparent;
+	border-left-width: 4px;
+	box-shadow: 0 2px 5px rgb(15 23 42 / 0.08);
+	transition:
+		transform 0.12s ease,
+		box-shadow 0.12s ease,
+		z-index 0s;
+	z-index: 2;
+}
+
+.cal-event:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 8px 18px -4px rgb(15 23 42 / 0.18);
+	z-index: 6;
+}
+
+.cal-event-pendiente {
+	background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+	border-color: #bfdbfe;
+	border-left-color: #2563eb;
+	color: #1e3a8a;
+}
+
+.cal-event-finalizada {
+	background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+	border-color: #bbf7d0;
+	border-left-color: #16a34a;
+	color: #14532d;
+}
+
+.cal-event-suspendida {
+	background: linear-gradient(135deg, #fef2f2 0%, #ffe4e6 100%);
+	border-color: #fecaca;
+	border-left-color: #dc2626;
+	border-style: solid solid solid solid;
+	color: #7f1d1d;
+	opacity: 0.88;
+}
+
+.cal-event-time {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.25rem;
+	font-size: 0.68rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+	line-height: 1.1;
+}
+
+.cal-event-title {
+	font-size: 0.78rem;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cal-event-suspendida .cal-event-title {
+	text-decoration: line-through;
+}
+
+.cal-event-crew {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem;
+	margin-top: 0.05rem;
+}
+
+.cal-emp-chip {
+	display: inline-block;
+	font-size: 0.66rem;
+	font-weight: 600;
+	padding: 0.05rem 0.35rem;
+	border-radius: 9999px;
+	background-color: rgb(255 255 255 / 0.75);
+	border: 1px solid rgb(15 23 42 / 0.08);
+	max-width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cal-event-obs {
+	font-size: 0.68rem;
+	line-height: 1.2;
+	opacity: 0.82;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Selector multi-empleado (cuadrilla) sin JS */
+.crew-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 0.55rem;
+}
+
+.crew-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.55rem;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius);
+	background-color: var(--color-surface);
+	cursor: pointer;
+	transition:
+		border-color 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.crew-option:hover {
+	border-color: var(--color-primary);
+	background-color: #f8fafc;
+}
+
+.crew-option:has(input:checked) {
+	border-color: var(--color-primary);
+	background-color: var(--color-primary-soft);
+}
+
+.crew-option input[type='checkbox'] {
+	margin-top: 0.2rem;
+	accent-color: var(--color-primary);
+}
+
+.crew-option-name {
+	display: block;
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+.crew-option-meta {
+	display: block;
+	font-size: 0.76rem;
+	color: var(--color-text-muted);
+}
+
+.cal-tip {
+	margin-top: 0.75rem;
+	font-size: 0.82rem;
+	color: var(--color-text-muted);
+}

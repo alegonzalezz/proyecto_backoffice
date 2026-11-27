@@ -1,6 +1,7 @@
 export type EstadoEmpleado = 'activo' | 'inactivo' | 'licencia';
 export type EstadoCliente = 'activo' | 'inactivo';
 export type EstadoHerramienta = 'disponible' | 'asignada' | 'mantenimiento' | 'baja';
+export type EstadoCita = 'pendiente' | 'finalizada' | 'suspendida';
 
 export type Empleado = {
 	id: string;
@@ -56,6 +57,34 @@ export type Asignacion = {
 export type AsignacionConRelaciones = Asignacion & {
 	herramienta: Pick<Herramienta, 'id' | 'nombre' | 'codigo_serie' | 'categoria' | 'estado'> | null;
 	empleado: Pick<Empleado, 'id' | 'nombre' | 'apellido' | 'email' | 'puesto' | 'area'> | null;
+};
+
+export type Cita = {
+	id: string;
+	cliente_id: string;
+	fecha: string;
+	hora_inicio: string;
+	hora_fin: string;
+	estado: EstadoCita;
+	comentario_estado: string | null;
+	observaciones: string | null;
+	created_at: string;
+	updated_at: string;
+	deleted_at: string | null;
+};
+
+export type CitaEmpleado = {
+	cita_id: string;
+	empleado_id: string;
+	created_at: string;
+};
+
+export type CitaConRelaciones = Cita & {
+	cliente: Pick<
+		Cliente,
+		'id' | 'razon_social' | 'cuit' | 'direccion' | 'contacto' | 'telefono'
+	> | null;
+	empleados: Array<Pick<Empleado, 'id' | 'nombre' | 'apellido' | 'puesto' | 'area' | 'estado'>>;
 };
 
 export type PaginatedResult<T> = {
@@ -194,6 +223,73 @@ export type Database = {
 					}
 				];
 			};
+			citas: {
+				Row: Cita;
+				Insert: {
+					id?: string;
+					cliente_id: string;
+					fecha: string;
+					hora_inicio: string;
+					hora_fin: string;
+					estado?: EstadoCita;
+					comentario_estado?: string | null;
+					observaciones?: string | null;
+					created_at?: string;
+					updated_at?: string;
+					deleted_at?: string | null;
+				};
+				Update: {
+					id?: string;
+					cliente_id?: string;
+					fecha?: string;
+					hora_inicio?: string;
+					hora_fin?: string;
+					estado?: EstadoCita;
+					comentario_estado?: string | null;
+					observaciones?: string | null;
+					created_at?: string;
+					updated_at?: string;
+					deleted_at?: string | null;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'citas_cliente_id_fkey';
+						columns: ['cliente_id'];
+						isOneToOne: false;
+						referencedRelation: 'clientes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			citas_empleados: {
+				Row: CitaEmpleado;
+				Insert: {
+					cita_id: string;
+					empleado_id: string;
+					created_at?: string;
+				};
+				Update: {
+					cita_id?: string;
+					empleado_id?: string;
+					created_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'citas_empleados_cita_id_fkey';
+						columns: ['cita_id'];
+						isOneToOne: false;
+						referencedRelation: 'citas';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'citas_empleados_empleado_id_fkey';
+						columns: ['empleado_id'];
+						isOneToOne: false;
+						referencedRelation: 'empleados';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 		};
 		Views: Record<string, never>;
 		Functions: Record<string, never>;
@@ -201,6 +297,7 @@ export type Database = {
 			estado_empleado: EstadoEmpleado;
 			estado_cliente: EstadoCliente;
 			estado_herramienta: EstadoHerramienta;
+			estado_cita: EstadoCita;
 		};
 		CompositeTypes: Record<string, never>;
 	};

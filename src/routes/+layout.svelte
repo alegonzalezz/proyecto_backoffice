@@ -8,6 +8,7 @@
 	let { children, data }: { children: Snippet; data: LayoutData } = $props();
 
 	const navItems = [
+		{ href: '/citas', label: 'Citas' },
 		{ href: '/empleados', label: 'Empleados' },
 		{ href: '/clientes', label: 'Clientes' },
 		{ href: '/herramientas', label: 'Herramientas' }

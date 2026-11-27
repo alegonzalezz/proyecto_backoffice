@@ -111,6 +111,40 @@ export function mapPostgrestError(error: PostgrestError, fallbackMessage: string
 				}
 			);
 		}
+		if (detailsText.includes('citas_comentario_suspendida_chk')) {
+			return new DataError(
+				'VALIDATION_ERROR',
+				'El comentario es obligatorio cuando la cita se marca como suspendida.',
+				400,
+				{
+					comentario_estado: [
+						'El comentario es obligatorio cuando la cita se marca como suspendida.'
+					]
+				}
+			);
+		}
+		if (detailsText.includes('citas_observaciones_len_chk')) {
+			return new DataError(
+				'VALIDATION_ERROR',
+				'Las observaciones no pueden superar los 100 caracteres.',
+				400,
+				{
+					observaciones: ['Las observaciones no pueden superar los 100 caracteres.']
+				}
+			);
+		}
+		if (detailsText.includes('citas_horario_valido_chk')) {
+			return new DataError(
+				'VALIDATION_ERROR',
+				'El horario debe estar entre 07:00 y 21:00 en bloques de 30 minutos, con fin posterior al inicio.',
+				400,
+				{
+					hora_fin: [
+						'El horario debe estar entre 07:00 y 21:00 en bloques de 30 minutos, con fin posterior al inicio.'
+					]
+				}
+			);
+		}
 		return new DataError('VALIDATION_ERROR', 'Los datos no cumplen las reglas de validación.', 400);
 	}
 

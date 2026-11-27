@@ -1,5 +1,12 @@
+import { getWeekStartMonday, shiftIsoDays } from '#lib/calendar.ts';
+import { todayBuenosAiresInput } from '#lib/format.ts';
 import { isDataError } from '#lib/server/errors.ts';
-import { listClientes, listEmpleados, listHerramientas } from '#lib/server/repositories/index.ts';
+import {
+	listCitasSemana,
+	listClientes,
+	listEmpleados,
+	listHerramientas
+} from '#lib/server/repositories/index.ts';
 import { createSupabaseServerClient } from '#lib/server/supabase.ts';
 import type { PageServerLoad } from './$types';
 
@@ -12,6 +19,9 @@ export const load: PageServerLoad = async ({ platform }) => {
 
 	try {
 		const supabase = createSupabaseServerClient(platform);
+		const lunes = getWeekStartMonday(todayBuenosAiresInput());
+		const domingo = shiftIsoDays(lunes, 6);
+
 		const [empleados, clientes, herramientas, herramientasDisponibles, herramientasAsignadas] =
 			await Promise.all([
 				listEmpleados(supabase, { page: 1, pageSize: 1 }),
@@ -21,6 +31,21 @@ export const load: PageServerLoad = async ({ platform }) => {
 				listHerramientas(supabase, { page: 1, pageSize: 1, estado: 'asignada' })
 			]);
 
+		let citasSemana: { total: number; pendientes: number } | null = null;
+		try {
+			const citas = await listCitasSemana(supabase, {
+				fechaDesde: lunes,
+				fechaHasta: domingo
+			});
+			citasSemana = {
+				total: citas.length,
+				pendientes: citas.filter((c) => c.estado === 'pendiente').length
+			};
+		} catch {
+			// Si todavía no se aplicó la migración de citas, el resto del panel sigue funcionando
+			citasSemana = null;
+		}
+
 		return {
 			renderedAt,
 			resumen: {
@@ -28,7 +53,8 @@ export const load: PageServerLoad = async ({ platform }) => {
 				clientes: clientes.total,
 				herramientas: herramientas.total,
 				herramientasDisponibles: herramientasDisponibles.total,
-				herramientasAsignadas: herramientasAsignadas.total
+				herramientasAsignadas: herramientasAsignadas.total,
+				citasSemana
 			},
 			dbError: null as string | null
 		};

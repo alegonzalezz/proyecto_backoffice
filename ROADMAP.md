@@ -99,6 +99,16 @@
 
 **Listo cuando:** la app está en producción en el dominio, protegida por Access, sin exposición directa.
 
+## Fase 6 – Calendario semanal de citas
+- [x] Migración SQL: tablas `citas` y `citas_empleados`, enum `estado_cita` (`pendiente`, `finalizada`, `suspendida`), constraints (bloques de 30 min 07:00–21:00, comentario obligatorio si suspendida, observaciones máx. 100 caracteres), índices, trigger `updated_at` y RLS sin policies públicas
+- [x] Seed de citas de ejemplo para la semana actual
+- [x] Repositorio `citas.ts` con validación Zod, soporte multi-empleado (cuadrilla) y bloqueo de superposición por empleado (salvo citas suspendidas)
+- [x] Vista calendario semanal (Lunes a Domingo, 07:00–21:00 cada 30 min) estilo Google Calendar con navegación entre semanas, filtros y alta rápida haciendo clic en un horario
+- [x] Alta, edición, detalle, cambio de estado (pendiente / finalizada / suspendida con comentario) y baja lógica con form actions sin JS
+- [x] Tests unitarios de solapamiento, validación de estados/observaciones y cálculo de semanas
+
+**Listo cuando:** se pueden ver y navegar semanas, cargar citas con uno o varios empleados, bloquear solapamientos del mismo empleado y gestionar estados/comentarios/observaciones en local y en producción.
+
 ## Más adelante (fuera de alcance por ahora)
 - Auditoría de cambios (quién creó o modificó)
 - Roles y permisos

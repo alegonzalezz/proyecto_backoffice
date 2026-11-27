@@ -86,7 +86,8 @@ Aplicación web SSR en español para gestionar **Empleados**, **Clientes**, **He
 Las migraciones y datos de ejemplo están versionados en `supabase/`:
 
 - Esquema inicial, índices, trigger `updated_at` y RLS: `supabase/migrations/20261127000001_initial_schema.sql`
-- Datos ficticios en español (idempotente): `supabase/seed.sql`
+- Esquema del calendario semanal de citas (`citas`, `citas_empleados`): `supabase/migrations/20261127000002_citas.sql`
+- Datos ficticios en español (idempotentes): `supabase/seed.sql` y `supabase/seed_citas.sql`
 
 Para aplicarlos en un proyecto nuevo, ejecutar primero la migración y luego el seed desde el **SQL Editor** de Supabase.
 
