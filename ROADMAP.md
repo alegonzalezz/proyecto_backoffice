@@ -36,11 +36,11 @@
 ---
 
 ## Fase 0 – Proyecto base
-- [ ] Scaffold de SvelteKit (TypeScript) con adapter de Cloudflare
-- [ ] `wrangler.toml` (nombre, compatibility date, `workers_dev = false`)
-- [ ] Estructura de carpetas, lint y formato
-- [ ] `.gitignore` (incluye `.dev.vars`) y `.dev.vars.example`
-- [ ] Layout base en español (navegación: Empleados, Clientes, Herramientas)
+- [x] Scaffold de SvelteKit (TypeScript) con adapter de Cloudflare
+- [x] `wrangler.toml` (nombre, compatibility date, `workers_dev = false`)
+- [x] Estructura de carpetas, lint y formato
+- [x] `.gitignore` (incluye `.dev.vars`) y `.dev.vars.example`
+- [x] Layout base en español (navegación: Empleados, Clientes, Herramientas)
 
 **Listo cuando:** `npm run dev` levanta y se despliega un "hola mundo" SSR con `wrangler deploy`.
 
@@ -76,7 +76,7 @@
 **Listo cuando:** se puede operar todo el flujo de punta a punta en local y en el Worker desplegado.
 
 ## Fase 4 – Cloudflare Access y sesión hasta medianoche
-- [ ] Dominio/subdominio apuntando al Worker (custom domain)
+- [x] Dominio/subdominio apuntando al Worker (custom domain) — `backoffice.solsoftgonzalez.com.ar`
 - [ ] Aplicación de Access sobre ese hostname
 - [ ] Método de login: one-time PIN
 - [ ] Política Allow con la lista explícita de emails

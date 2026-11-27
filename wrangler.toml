@@ -1,0 +1,8 @@
+name = "proyecto-backoffice"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+routes = [
+	{ pattern = "backoffice.solsoftgonzalez.com.ar", custom_domain = true }
+]
