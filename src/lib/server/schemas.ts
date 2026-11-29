@@ -344,6 +344,93 @@ export const citasSemanaParamsSchema = z.object({
 	estado: estadoCitaSchema.optional()
 });
 
+// ============================================================================
+// Proveedores
+// ============================================================================
+
+export const estadoProveedorSchema = z.enum(['activo', 'inactivo'], {
+	message: 'El estado del proveedor debe ser activo o inactivo.'
+});
+
+const CBU_CVU_REGEX = /^\d{22}$/;
+
+const optionalCuitSchema = z
+	.string()
+	.trim()
+	.transform((raw) => {
+		if (raw === '') return null;
+		const digits = raw.replace(/\D/g, '');
+		if (digits.length === 11) {
+			return `${digits.slice(0, 2)}-${digits.slice(2, 10)}-${digits.slice(10)}`;
+		}
+		return raw;
+	})
+	.refine(
+		(v) => v === null || CUIT_REGEX.test(v),
+		'El CUIT debe tener el formato XX-XXXXXXXX-X (11 dígitos).'
+	)
+	.nullable()
+	.optional();
+
+const optionalEmailSchema = z
+	.string()
+	.trim()
+	.transform((v) => (v === '' ? null : v.toLowerCase()))
+	.refine((v) => v === null || z.string().email().safeParse(v).success, 'Ingresá un email válido.')
+	.nullable()
+	.optional();
+
+const optionalCbuCvuSchema = z
+	.string()
+	.trim()
+	.transform((raw) => {
+		if (raw === '') return null;
+		return raw.replace(/[\s-]/g, '');
+	})
+	.refine(
+		(v) => v === null || CBU_CVU_REGEX.test(v),
+		'El CBU/CVU debe tener exactamente 22 dígitos numéricos.'
+	)
+	.nullable()
+	.optional();
+
+export const proveedorCreateSchema = z.object({
+	razon_social: nonEmptyText('La razón social o nombre', 180),
+	cuit: optionalCuitSchema,
+	rubro: nonEmptyText('El rubro', 100),
+	que_vende: nonEmptyText('Qué vende', 500),
+	zona: nonEmptyText('La zona', 120),
+	direccion: optionalText('La dirección', 240),
+	horario_atencion: optionalText('El horario de atención', 160),
+	contacto: optionalText('El contacto', 140),
+	telefono: optionalText('El teléfono', 60),
+	email: optionalEmailSchema,
+	cbu_cvu: optionalCbuCvuSchema,
+	alias_pago: optionalText('El alias', 80),
+	envio_en_el_dia: z.boolean().default(false),
+	retiro_en_local: z.boolean().default(true),
+	condicion_pago: optionalText('La condición de pago', 140),
+	notas: optionalText('Las notas', 500),
+	estado: estadoProveedorSchema.default('activo')
+});
+
+export const proveedorUpdateSchema = proveedorCreateSchema
+	.partial()
+	.refine((obj) => Object.keys(obj).length > 0, {
+		message: 'Debés enviar al menos un campo para actualizar.'
+	});
+
+export const proveedorListParamsSchema = baseListParamsSchema.extend({
+	estado: estadoProveedorSchema.optional(),
+	rubro: z
+		.string()
+		.trim()
+		.max(100)
+		.optional()
+		.transform((v) => (v && v.length > 0 ? v : undefined)),
+	envioEnElDia: z.boolean().optional()
+});
+
 export type EmpleadoCreateInput = z.input<typeof empleadoCreateSchema>;
 export type EmpleadoUpdateInput = z.input<typeof empleadoUpdateSchema>;
 export type EmpleadoListParams = z.input<typeof empleadoListParamsSchema>;
@@ -364,3 +451,7 @@ export type CitaCreateInput = z.input<typeof citaCreateSchema>;
 export type CitaUpdateInput = z.input<typeof citaUpdateSchema>;
 export type CitaCambiarEstadoInput = z.input<typeof citaCambiarEstadoSchema>;
 export type CitasSemanaParams = z.input<typeof citasSemanaParamsSchema>;
+
+export type ProveedorCreateInput = z.input<typeof proveedorCreateSchema>;
+export type ProveedorUpdateInput = z.input<typeof proveedorUpdateSchema>;
+export type ProveedorListParams = z.input<typeof proveedorListParamsSchema>;

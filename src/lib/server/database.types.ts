@@ -2,6 +2,7 @@ export type EstadoEmpleado = 'activo' | 'inactivo' | 'licencia';
 export type EstadoCliente = 'activo' | 'inactivo';
 export type EstadoHerramienta = 'disponible' | 'asignada' | 'mantenimiento' | 'baja';
 export type EstadoCita = 'pendiente' | 'finalizada' | 'suspendida';
+export type EstadoProveedor = 'activo' | 'inactivo';
 
 export type Empleado = {
 	id: string;
@@ -87,6 +88,30 @@ export type CitaConRelaciones = Cita & {
 		'id' | 'razon_social' | 'cuit' | 'direccion' | 'contacto' | 'telefono'
 	> | null;
 	empleados: Array<Pick<Empleado, 'id' | 'nombre' | 'apellido' | 'puesto' | 'area' | 'estado'>>;
+};
+
+export type Proveedor = {
+	id: string;
+	razon_social: string;
+	cuit: string | null;
+	rubro: string;
+	que_vende: string;
+	zona: string;
+	direccion: string | null;
+	horario_atencion: string | null;
+	contacto: string | null;
+	telefono: string | null;
+	email: string | null;
+	cbu_cvu: string | null;
+	alias_pago: string | null;
+	envio_en_el_dia: boolean;
+	retiro_en_local: boolean;
+	condicion_pago: string | null;
+	notas: string | null;
+	estado: EstadoProveedor;
+	created_at: string;
+	updated_at: string;
+	deleted_at: string | null;
 };
 
 export type PaginatedResult<T> = {
@@ -296,6 +321,56 @@ export type Database = {
 					}
 				];
 			};
+			proveedores: {
+				Row: Proveedor;
+				Insert: {
+					id?: string;
+					razon_social: string;
+					cuit?: string | null;
+					rubro: string;
+					que_vende: string;
+					zona: string;
+					direccion?: string | null;
+					horario_atencion?: string | null;
+					contacto?: string | null;
+					telefono?: string | null;
+					email?: string | null;
+					cbu_cvu?: string | null;
+					alias_pago?: string | null;
+					envio_en_el_dia?: boolean;
+					retiro_en_local?: boolean;
+					condicion_pago?: string | null;
+					notas?: string | null;
+					estado?: EstadoProveedor;
+					created_at?: string;
+					updated_at?: string;
+					deleted_at?: string | null;
+				};
+				Update: {
+					id?: string;
+					razon_social?: string;
+					cuit?: string | null;
+					rubro?: string;
+					que_vende?: string;
+					zona?: string;
+					direccion?: string | null;
+					horario_atencion?: string | null;
+					contacto?: string | null;
+					telefono?: string | null;
+					email?: string | null;
+					cbu_cvu?: string | null;
+					alias_pago?: string | null;
+					envio_en_el_dia?: boolean;
+					retiro_en_local?: boolean;
+					condicion_pago?: string | null;
+					notas?: string | null;
+					estado?: EstadoProveedor;
+					created_at?: string;
+					updated_at?: string;
+					deleted_at?: string | null;
+				};
+				Relationships: [];
+			};
 		};
 		Views: Record<string, never>;
 		Functions: Record<string, never>;
@@ -304,6 +379,7 @@ export type Database = {
 			estado_cliente: EstadoCliente;
 			estado_herramienta: EstadoHerramienta;
 			estado_cita: EstadoCita;
+			estado_proveedor: EstadoProveedor;
 		};
 		CompositeTypes: Record<string, never>;
 	};

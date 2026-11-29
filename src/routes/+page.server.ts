@@ -5,7 +5,8 @@ import {
 	listCitasSemana,
 	listClientes,
 	listEmpleados,
-	listHerramientas
+	listHerramientas,
+	listProveedores
 } from '#lib/server/repositories/index.ts';
 import { createSupabaseServerClient } from '#lib/server/supabase.ts';
 import type { PageServerLoad } from './$types';
@@ -46,6 +47,20 @@ export const load: PageServerLoad = async ({ platform }) => {
 			citasSemana = null;
 		}
 
+		let proveedoresResumen: { total: number; envioDia: number } | null = null;
+		try {
+			const [provTotal, provEnvio] = await Promise.all([
+				listProveedores(supabase, { page: 1, pageSize: 1 }),
+				listProveedores(supabase, { page: 1, pageSize: 1, envioEnElDia: true, estado: 'activo' })
+			]);
+			proveedoresResumen = {
+				total: provTotal.total,
+				envioDia: provEnvio.total
+			};
+		} catch {
+			proveedoresResumen = null;
+		}
+
 		return {
 			renderedAt,
 			resumen: {
@@ -54,7 +69,8 @@ export const load: PageServerLoad = async ({ platform }) => {
 				herramientas: herramientas.total,
 				herramientasDisponibles: herramientasDisponibles.total,
 				herramientasAsignadas: herramientasAsignadas.total,
-				citasSemana
+				citasSemana,
+				proveedores: proveedoresResumen
 			},
 			dbError: null as string | null
 		};

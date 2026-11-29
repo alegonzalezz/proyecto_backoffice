@@ -85,6 +85,24 @@
 			{/if}
 		</p>
 	</a>
+
+	<a href={resolve('/proveedores')} class="nav-card">
+		<div class="card-top">
+			<span class="card-kicker">Compras</span>
+			{#if data.resumen?.proveedores}
+				<span class="stat-badge">{data.resumen.proveedores.total}</span>
+			{/if}
+		</div>
+		<h2>Proveedores</h2>
+		<p>
+			{#if data.resumen?.proveedores}
+				<strong class="tnum">{data.resumen.proveedores.envioDia}</strong> con envío en el día · zonas,
+				contacto y CBU/CVU
+			{:else}
+				Qué vende cada proveedor, zona, envío en el día y datos para transferir.
+			{/if}
+		</p>
+	</a>
 </div>
 
 <p class="meta-note tnum">Actualizado en servidor (SSR): {data.renderedAt}</p>

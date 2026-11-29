@@ -88,7 +88,8 @@ Las migraciones y datos de ejemplo están versionados en `supabase/`:
 - Esquema inicial, índices, trigger `updated_at` y RLS: `supabase/migrations/20261127000001_initial_schema.sql`
 - Esquema del calendario semanal de citas (`citas`, `citas_empleados`): `supabase/migrations/20261127000002_citas.sql`
 - Horas semanales en clientes y salario ARS en empleados: `supabase/migrations/20261127000003_clientes_horas_empleados_salario.sql`
-- Datos ficticios en español (idempotentes): `supabase/seed.sql` y `supabase/seed_citas.sql`
+- Módulo de proveedores (qué vende, zona, envío en el día, contacto y CBU/CVU): `supabase/migrations/20261129000001_proveedores.sql`
+- Datos ficticios en español (idempotentes): `supabase/seed.sql`, `supabase/seed_citas.sql` y `supabase/seed_proveedores.sql`
 
 Para aplicarlos en un proyecto nuevo, ejecutar primero la migración y luego el seed desde el **SQL Editor** de Supabase.
 

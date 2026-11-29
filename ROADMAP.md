@@ -115,6 +115,12 @@
 - [x] Empleados: nuevo campo `salario` en pesos argentinos (ARS) con migración SQL, validación Zod y formato monetario `es-AR`
 - [x] Tests unitarios de validación y formateo
 
+## Fase 8 – Módulo de Proveedores y Reporte PDF de Clientes
+- [x] Historial mensual de citas en detalle de cliente con totales de horas efectuadas/pendientes/canceladas y descarga de PDF 100% en cliente (`jspdf` + `jspdf-autotable`)
+- [x] Migración SQL y seed de `proveedores` (qué vende, rubro, zona, envío en el día, retiro en local, teléfono, email, CBU/CVU de 22 dígitos, alias, condición de pago, RLS)
+- [x] CRUD completo de `/proveedores` con búsqueda por producto/zona, filtro de envío en el día, botón WhatsApp y copiado rápido de CBU/CVU y alias
+- [x] Tests unitarios de validación de proveedores y reporte mensual
+
 ## Más adelante (fuera de alcance por ahora)
 - Auditoría de cambios (quién creó o modificó)
 - Roles y permisos

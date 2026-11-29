@@ -72,6 +72,10 @@ const UNIQUE_CONSTRAINT_MESSAGES: Record<string, { message: string; field?: stri
 	asignaciones_herramienta_activa_uidx: {
 		message: 'La herramienta ya tiene una asignación activa sin devolver.',
 		field: 'herramienta_id'
+	},
+	proveedores_cuit_activo_uidx: {
+		message: 'Ya existe un proveedor activo con ese CUIT.',
+		field: 'cuit'
 	}
 };
 
@@ -142,6 +146,16 @@ export function mapPostgrestError(error: PostgrestError, fallbackMessage: string
 					hora_fin: [
 						'El horario debe estar entre 07:00 y 21:00 en bloques de 30 minutos, con fin posterior al inicio.'
 					]
+				}
+			);
+		}
+		if (detailsText.includes('proveedores_cbu_cvu_chk')) {
+			return new DataError(
+				'VALIDATION_ERROR',
+				'El CBU/CVU debe tener exactamente 22 dígitos numéricos.',
+				400,
+				{
+					cbu_cvu: ['El CBU/CVU debe tener exactamente 22 dígitos numéricos.']
 				}
 			);
 		}

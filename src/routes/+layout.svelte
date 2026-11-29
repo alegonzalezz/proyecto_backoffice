@@ -45,7 +45,8 @@
 		{ href: '/citas', label: 'Citas', icon: 'calendar', exact: false },
 		{ href: '/empleados', label: 'Empleados', icon: 'users', exact: false },
 		{ href: '/clientes', label: 'Clientes', icon: 'building', exact: false },
-		{ href: '/herramientas', label: 'Herramientas', icon: 'wrench', exact: false }
+		{ href: '/herramientas', label: 'Herramientas', icon: 'wrench', exact: false },
+		{ href: '/proveedores', label: 'Proveedores', icon: 'truck', exact: false }
 	] as const;
 
 	function isActive(href: string, exact: boolean): boolean {
@@ -144,6 +145,22 @@
 							>
 								<rect x="4" y="3" width="16" height="18" rx="2" />
 								<path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M9 21v-3h6v3" />
+							</svg>
+						{:else if item.icon === 'truck'}
+							<svg
+								viewBox="0 0 24 24"
+								width="19"
+								height="19"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.9"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M10 17h4V5H2v12h3" />
+								<path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1" />
+								<circle cx="7.5" cy="17.5" r="2.5" />
+								<circle cx="17.5" cy="17.5" r="2.5" />
 							</svg>
 						{:else}
 							<svg
