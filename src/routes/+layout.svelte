@@ -7,29 +7,37 @@
 
 	let { children, data }: { children: Snippet; data: LayoutData } = $props();
 
-	type SidebarMode = 'expanded' | 'minimized' | 'hidden';
-	const STORAGE_KEY = 'backoffice_sidebar_mode';
+	const STORAGE_KEY = 'backoffice_sidebar_collapsed';
 
-	let sidebarMode = $state<SidebarMode>('expanded');
+	let collapsed = $state(false);
+	let mobileOpen = $state(false);
 
 	$effect(() => {
 		try {
 			const saved = window.localStorage.getItem(STORAGE_KEY);
-			if (saved === 'expanded' || saved === 'minimized' || saved === 'hidden') {
-				sidebarMode = saved;
+			if (saved === 'true') {
+				collapsed = true;
 			}
 		} catch {
 			// ignorar si localStorage no está disponible
 		}
 	});
 
-	function setSidebarMode(mode: SidebarMode) {
-		sidebarMode = mode;
+	function toggleSidebar() {
+		if (window.matchMedia('(max-width: 768px)').matches) {
+			mobileOpen = !mobileOpen;
+			return;
+		}
+		collapsed = !collapsed;
 		try {
-			window.localStorage.setItem(STORAGE_KEY, mode);
+			window.localStorage.setItem(STORAGE_KEY, String(collapsed));
 		} catch {
 			// ignorar
 		}
+	}
+
+	function closeMobile() {
+		mobileOpen = false;
 	}
 
 	const navItems = [
@@ -46,97 +54,40 @@
 	}
 </script>
 
-<div class={`app-shell sidebar-${sidebarMode}`}>
-	<aside class="sidebar" aria-label="Menú lateral" aria-hidden={sidebarMode === 'hidden'}>
-		<div class="sidebar-top">
-			<a href={resolve('/')} class="sidebar-brand" title="Backoffice">
-				<span class="sidebar-brand-mark" aria-hidden="true">B</span>
-				{#if sidebarMode === 'expanded'}
-					<span class="sidebar-brand-text">Backoffice</span>
-				{/if}
-			</a>
+<div class="app-shell" class:is-collapsed={collapsed} class:is-mobile-open={mobileOpen}>
+	{#if mobileOpen}
+		<button type="button" class="sidebar-backdrop" aria-label="Cerrar menú" onclick={closeMobile}
+		></button>
+	{/if}
 
-			<div class="sidebar-mode-controls" role="group" aria-label="Tamaño del menú lateral">
-				<button
-					type="button"
-					class="mode-btn"
-					class:is-active={sidebarMode === 'expanded'}
-					onclick={() => setSidebarMode('expanded')}
-					title="Expandir menú"
-					aria-label="Expandir menú"
-					aria-pressed={sidebarMode === 'expanded'}
-				>
-					<svg
-						viewBox="0 0 20 20"
-						width="15"
-						height="15"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.8"
-					>
-						<rect x="2.5" y="3.5" width="15" height="13" rx="2" />
-						<line x1="8" y1="3.5" x2="8" y2="16.5" />
-					</svg>
-				</button>
-				<button
-					type="button"
-					class="mode-btn"
-					class:is-active={sidebarMode === 'minimized'}
-					onclick={() => setSidebarMode('minimized')}
-					title="Minimizar menú (solo íconos)"
-					aria-label="Minimizar menú"
-					aria-pressed={sidebarMode === 'minimized'}
-				>
-					<svg
-						viewBox="0 0 20 20"
-						width="15"
-						height="15"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.8"
-					>
-						<rect x="2.5" y="3.5" width="15" height="13" rx="2" />
-						<line x1="5.8" y1="3.5" x2="5.8" y2="16.5" />
-					</svg>
-				</button>
-				<button
-					type="button"
-					class="mode-btn"
-					class:is-active={sidebarMode === 'hidden'}
-					onclick={() => setSidebarMode('hidden')}
-					title="Ocultar menú"
-					aria-label="Ocultar menú"
-					aria-pressed={sidebarMode === 'hidden'}
-				>
-					<svg
-						viewBox="0 0 20 20"
-						width="15"
-						height="15"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.8"
-					>
-						<path d="M12.5 5.5 8 10l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
-						<line x1="4.5" y1="4" x2="4.5" y2="16" stroke-linecap="round" />
-					</svg>
-				</button>
-			</div>
+	<aside class="sidebar" aria-label="Menú lateral">
+		<div class="sidebar-header">
+			<a href={resolve('/')} class="sidebar-brand" title="Backoffice" onclick={closeMobile}>
+				<span class="sidebar-brand-mark" aria-hidden="true">B</span>
+				<span class="sidebar-brand-info">
+					<span class="sidebar-brand-text">Backoffice</span>
+					<span class="sidebar-brand-sub">Gestión interna</span>
+				</span>
+			</a>
 		</div>
 
 		<nav class="sidebar-nav" aria-label="Navegación principal">
+			<span class="sidebar-section-label">Navegación</span>
 			{#each navItems as item (item.href)}
 				<a
 					href={resolve(item.href)}
 					class="sidebar-link"
 					aria-current={isActive(item.href, item.exact) ? 'page' : undefined}
-					title={item.label}
+					data-label={item.label}
+					title={collapsed ? item.label : undefined}
+					onclick={closeMobile}
 				>
 					<span class="sidebar-icon" aria-hidden="true">
 						{#if item.icon === 'home'}
 							<svg
 								viewBox="0 0 24 24"
-								width="18"
-								height="18"
+								width="19"
+								height="19"
 								fill="none"
 								stroke="currentColor"
 								stroke-width="1.9"
@@ -149,8 +100,8 @@
 						{:else if item.icon === 'calendar'}
 							<svg
 								viewBox="0 0 24 24"
-								width="18"
-								height="18"
+								width="19"
+								height="19"
 								fill="none"
 								stroke="currentColor"
 								stroke-width="1.9"
@@ -165,8 +116,8 @@
 						{:else if item.icon === 'users'}
 							<svg
 								viewBox="0 0 24 24"
-								width="18"
-								height="18"
+								width="19"
+								height="19"
 								fill="none"
 								stroke="currentColor"
 								stroke-width="1.9"
@@ -181,8 +132,8 @@
 						{:else if item.icon === 'building'}
 							<svg
 								viewBox="0 0 24 24"
-								width="18"
-								height="18"
+								width="19"
+								height="19"
 								fill="none"
 								stroke="currentColor"
 								stroke-width="1.9"
@@ -195,8 +146,8 @@
 						{:else}
 							<svg
 								viewBox="0 0 24 24"
-								width="18"
-								height="18"
+								width="19"
+								height="19"
 								fill="none"
 								stroke="currentColor"
 								stroke-width="1.9"
@@ -209,9 +160,7 @@
 							</svg>
 						{/if}
 					</span>
-					{#if sidebarMode === 'expanded'}
-						<span class="sidebar-label">{item.label}</span>
-					{/if}
+					<span class="sidebar-label">{item.label}</span>
 				</a>
 			{/each}
 		</nav>
@@ -221,74 +170,34 @@
 		<header class="topbar">
 			<div class="topbar-inner">
 				<div class="topbar-left">
-					<div class="sidebar-mode-controls" role="group" aria-label="Control del menú lateral">
-						<button
-							type="button"
-							class="mode-btn"
-							class:is-active={sidebarMode === 'expanded'}
-							onclick={() => setSidebarMode('expanded')}
-							title="Expandir menú lateral"
-							aria-label="Expandir menú lateral"
-							aria-pressed={sidebarMode === 'expanded'}
+					<button
+						type="button"
+						class="sidebar-toggle-btn"
+						onclick={toggleSidebar}
+						title={collapsed ? 'Expandir menú lateral' : 'Achicar menú lateral'}
+						aria-label={collapsed ? 'Expandir menú lateral' : 'Achicar menú lateral'}
+						aria-expanded={!collapsed}
+					>
+						<svg
+							viewBox="0 0 24 24"
+							width="18"
+							height="18"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
 						>
-							<svg
-								viewBox="0 0 20 20"
-								width="15"
-								height="15"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.8"
-							>
-								<rect x="2.5" y="3.5" width="15" height="13" rx="2" />
-								<line x1="8" y1="3.5" x2="8" y2="16.5" />
-							</svg>
-						</button>
-						<button
-							type="button"
-							class="mode-btn"
-							class:is-active={sidebarMode === 'minimized'}
-							onclick={() => setSidebarMode('minimized')}
-							title="Minimizar menú lateral"
-							aria-label="Minimizar menú lateral"
-							aria-pressed={sidebarMode === 'minimized'}
-						>
-							<svg
-								viewBox="0 0 20 20"
-								width="15"
-								height="15"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.8"
-							>
-								<rect x="2.5" y="3.5" width="15" height="13" rx="2" />
-								<line x1="5.8" y1="3.5" x2="5.8" y2="16.5" />
-							</svg>
-						</button>
-						<button
-							type="button"
-							class="mode-btn"
-							class:is-active={sidebarMode === 'hidden'}
-							onclick={() => setSidebarMode('hidden')}
-							title="Ocultar menú lateral"
-							aria-label="Ocultar menú lateral"
-							aria-pressed={sidebarMode === 'hidden'}
-						>
-							<svg
-								viewBox="0 0 20 20"
-								width="15"
-								height="15"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.8"
-							>
-								<path d="M12.5 5.5 8 10l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
-								<line x1="4.5" y1="4" x2="4.5" y2="16" stroke-linecap="round" />
-							</svg>
-						</button>
-					</div>
-					{#if sidebarMode === 'hidden'}
-						<a href={resolve('/')} class="brand">Backoffice</a>
-					{/if}
+							<rect x="3" y="3" width="18" height="18" rx="3" />
+							<line x1="9" y1="3" x2="9" y2="21" />
+							{#if collapsed}
+								<path d="m14 9 3 3-3 3" />
+							{:else}
+								<path d="m16 9-3 3 3 3" />
+							{/if}
+						</svg>
+					</button>
 				</div>
 
 				{#if data.userEmail}
