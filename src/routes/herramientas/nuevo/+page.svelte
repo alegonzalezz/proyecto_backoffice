@@ -49,7 +49,9 @@
 				id="codigo_serie"
 				name="codigo_serie"
 				type="text"
-				class="input"
+				spellcheck={false}
+				autocomplete="off"
+				class="input mono"
 				required
 				placeholder="Ej: NB-2026-001"
 				value={values.codigo_serie}

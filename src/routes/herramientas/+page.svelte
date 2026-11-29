@@ -36,8 +36,9 @@
 		type="search"
 		name="q"
 		class="input"
+		autocomplete="off"
 		value={data.filtros.q}
-		placeholder="Buscar por nombre, código/serie o categoría..."
+		placeholder="Buscar por nombre, código/serie o categoría…"
 		aria-label="Buscar herramientas"
 	/>
 	<select name="estado" class="select" aria-label="Filtrar por estado">

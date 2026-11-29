@@ -54,6 +54,8 @@
 	}
 </script>
 
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
 <div class="app-shell" class:is-collapsed={collapsed} class:is-mobile-open={mobileOpen}>
 	{#if mobileOpen}
 		<button type="button" class="sidebar-backdrop" aria-label="Cerrar menú" onclick={closeMobile}
@@ -210,7 +212,7 @@
 			</div>
 		</header>
 
-		<main class="main-content">
+		<main id="main-content" class="main-content" tabindex="-1">
 			{@render children()}
 		</main>
 

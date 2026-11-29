@@ -5,3 +5,5 @@ build/
 dist/
 node_modules/
 ROADMAP.md
+DESIGN.md
+.agents/

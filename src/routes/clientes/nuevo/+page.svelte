@@ -60,7 +60,10 @@
 				id="cuit"
 				name="cuit"
 				type="text"
-				class="input"
+				inputmode="numeric"
+				spellcheck={false}
+				autocomplete="off"
+				class="input tnum"
 				required
 				placeholder="30-71234567-8"
 				value={values.cuit}
@@ -88,7 +91,16 @@
 
 		<div class="field">
 			<label for="email">Email *</label>
-			<input id="email" name="email" type="email" class="input" required value={values.email} />
+			<input
+				id="email"
+				name="email"
+				type="email"
+				autocomplete="email"
+				spellcheck={false}
+				class="input"
+				required
+				value={values.email}
+			/>
 			{#if form?.fieldErrors?.email}
 				<p class="field-error">{form.fieldErrors.email[0]}</p>
 			{/if}
@@ -96,7 +108,14 @@
 
 		<div class="field">
 			<label for="telefono">Teléfono</label>
-			<input id="telefono" name="telefono" type="text" class="input" value={values.telefono} />
+			<input
+				id="telefono"
+				name="telefono"
+				type="tel"
+				autocomplete="tel"
+				class="input"
+				value={values.telefono}
+			/>
 			{#if form?.fieldErrors?.telefono}
 				<p class="field-error">{form.fieldErrors.telefono[0]}</p>
 			{/if}

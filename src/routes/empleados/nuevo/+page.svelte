@@ -65,7 +65,16 @@
 
 		<div class="field">
 			<label for="email">Email *</label>
-			<input id="email" name="email" type="email" class="input" required value={values.email} />
+			<input
+				id="email"
+				name="email"
+				type="email"
+				class="input"
+				autocomplete="email"
+				spellcheck={false}
+				required
+				value={values.email}
+			/>
 			{#if form?.fieldErrors?.email}
 				<p class="field-error">{form.fieldErrors.email[0]}</p>
 			{/if}
@@ -108,9 +117,10 @@
 				id="salario"
 				name="salario"
 				type="number"
+				inputmode="decimal"
 				step="0.01"
 				min="0"
-				class="input"
+				class="input tnum"
 				required
 				placeholder="Ej: 1500000"
 				value={values.salario}

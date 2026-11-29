@@ -37,8 +37,9 @@
 		type="search"
 		name="q"
 		class="input"
+		autocomplete="off"
 		value={data.filtros.q}
-		placeholder="Buscar por razón social, CUIT, contacto o email..."
+		placeholder="Buscar por razón social, CUIT, contacto o email…"
 		aria-label="Buscar clientes"
 	/>
 	<select name="estado" class="select" aria-label="Filtrar por estado">

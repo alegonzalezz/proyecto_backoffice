@@ -37,8 +37,9 @@
 		type="search"
 		name="q"
 		class="input"
+		autocomplete="off"
 		value={data.filtros.q}
-		placeholder="Buscar por nombre, apellido, email, puesto o área..."
+		placeholder="Buscar por nombre, apellido, email, puesto o área…"
 		aria-label="Buscar empleados"
 	/>
 	<select name="estado" class="select" aria-label="Filtrar por estado">

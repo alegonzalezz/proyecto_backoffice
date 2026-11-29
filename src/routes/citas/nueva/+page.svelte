@@ -52,7 +52,7 @@
 		<div class="field field-full">
 			<label for="cliente_id">Cliente *</label>
 			<select id="cliente_id" name="cliente_id" class="select" required>
-				<option value="">Seleccioná un cliente...</option>
+				<option value="">Seleccioná un cliente…</option>
 				{#each data.clientes as cli (cli.id)}
 					<option value={cli.id} selected={values.cliente_id === cli.id}>
 						{cli.razon_social} ({cli.cuit})

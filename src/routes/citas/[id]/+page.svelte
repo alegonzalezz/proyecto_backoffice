@@ -187,7 +187,7 @@
 						name="comentario_estado"
 						class="textarea"
 						maxlength="500"
-						placeholder="Ej: Motivo de la suspensión o comentario de cierre..."
+						placeholder="Ej: Motivo de la suspensión o comentario de cierre…"
 						>{estadoForm.comentario_estado}</textarea
 					>
 					{#if form?.fieldErrors?.comentario_estado}
@@ -203,7 +203,7 @@
 						type="text"
 						class="input"
 						maxlength="100"
-						placeholder="Resumen breve de lo que se hizo en la visita..."
+						placeholder="Resumen breve de lo que se hizo en la visita…"
 						value={estadoForm.observaciones}
 					/>
 					<span class="field-hint">Máximo 100 caracteres.</span>

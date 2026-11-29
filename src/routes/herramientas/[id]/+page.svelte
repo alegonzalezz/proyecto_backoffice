@@ -158,7 +158,7 @@
 						<div class="field">
 							<label for="empleado_id">Empleado *</label>
 							<select id="empleado_id" name="empleado_id" class="select" required>
-								<option value="">Seleccioná un empleado...</option>
+								<option value="">Seleccioná un empleado…</option>
 								{#each data.empleadosDisponibles as emp (emp.id)}
 									<option
 										value={emp.id}
