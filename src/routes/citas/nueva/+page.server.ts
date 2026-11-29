@@ -17,6 +17,7 @@ const START_SET = new Set(START_TIME_OPTIONS);
 export const load: PageServerLoad = async ({ platform, url }) => {
 	const fechaParam = url.searchParams.get('fecha')?.trim() ?? '';
 	const horaParam = url.searchParams.get('hora_inicio')?.trim() ?? '';
+	const clienteIdParam = url.searchParams.get('cliente_id')?.trim() ?? '';
 
 	const fechaInicial = isValidCalendarIsoDate(fechaParam) ? fechaParam : todayBuenosAiresInput();
 	const horaInicioInicial = START_SET.has(horaParam) ? horaParam : '09:00';
@@ -33,6 +34,7 @@ export const load: PageServerLoad = async ({ platform, url }) => {
 			clientes: clientesRes.items,
 			empleados: empleadosRes.items.filter((e) => e.estado !== 'inactivo'),
 			defaults: {
+				cliente_id: clienteIdParam,
 				fecha: fechaInicial,
 				hora_inicio: horaInicioInicial,
 				hora_fin: horaFinInicial
@@ -44,6 +46,7 @@ export const load: PageServerLoad = async ({ platform, url }) => {
 			clientes: [],
 			empleados: [],
 			defaults: {
+				cliente_id: clienteIdParam,
 				fecha: fechaInicial,
 				hora_inicio: horaInicioInicial,
 				hora_fin: horaFinInicial

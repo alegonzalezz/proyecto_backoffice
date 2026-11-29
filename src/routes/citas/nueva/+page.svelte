@@ -6,7 +6,7 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	let values = $derived({
-		cliente_id: form?.values?.cliente_id ?? '',
+		cliente_id: form?.values?.cliente_id ?? data.defaults.cliente_id ?? '',
 		fecha: form?.values?.fecha ?? data.defaults.fecha,
 		hora_inicio: form?.values?.hora_inicio ?? data.defaults.hora_inicio,
 		hora_fin: form?.values?.hora_fin ?? data.defaults.hora_fin,

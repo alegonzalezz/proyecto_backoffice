@@ -227,6 +227,41 @@ export async function listCitasSemana(
 	return citas;
 }
 
+export async function listCitasByCliente(
+	supabase: SupabaseServerClient,
+	opts: {
+		clienteId: string;
+		fechaDesde?: string;
+		fechaHasta?: string;
+	}
+): Promise<CitaConRelaciones[]> {
+	const clienteId = parseWithSchema(uuidSchema, opts.clienteId);
+
+	let query = supabase
+		.from('citas')
+		.select(CITA_SELECT)
+		.eq('cliente_id', clienteId)
+		.is('deleted_at', null);
+
+	if (opts.fechaDesde) {
+		query = query.gte('fecha', opts.fechaDesde);
+	}
+
+	if (opts.fechaHasta) {
+		query = query.lte('fecha', opts.fechaHasta);
+	}
+
+	const { data, error } = await query
+		.order('fecha', { ascending: true })
+		.order('hora_inicio', { ascending: true });
+
+	if (error) {
+		throw mapPostgrestError(error, 'No se pudo obtener el historial de citas del cliente.');
+	}
+
+	return ((data ?? []) as unknown as RawCitaRow[]).map(mapCitaRow);
+}
+
 export async function getCitaById(
 	supabase: SupabaseServerClient,
 	rawId: string

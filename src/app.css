@@ -1617,6 +1617,136 @@ textarea {
 }
 
 /* ============================================================================
+   Reporte mensual de citas en detalle de cliente
+   ============================================================================ */
+
+.report-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+
+.report-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	margin-bottom: 1.1rem;
+}
+
+.kpi-strip {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 0.8rem;
+	margin-bottom: 1.25rem;
+}
+
+.kpi-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 0.9rem 1.05rem;
+	border-radius: var(--radius);
+	border: 1px solid var(--color-border);
+	background-color: var(--color-bg);
+}
+
+.kpi-card.kpi-success {
+	background-color: var(--color-success-soft);
+	border-color: #a7f3d0;
+}
+
+.kpi-card.kpi-indigo {
+	background-color: var(--color-primary-soft);
+	border-color: var(--color-primary-subdued);
+}
+
+.kpi-card.kpi-danger {
+	background-color: var(--color-danger-soft);
+	border-color: #fecdd3;
+}
+
+.kpi-label {
+	font-size: 0.7rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--color-text-muted);
+}
+
+.kpi-value {
+	font-size: 1.35rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: var(--color-text);
+}
+
+.kpi-card.kpi-success .kpi-value {
+	color: var(--color-success);
+}
+
+.kpi-card.kpi-indigo .kpi-value {
+	color: var(--color-primary-hover);
+}
+
+.kpi-card.kpi-danger .kpi-value {
+	color: var(--color-danger);
+}
+
+.kpi-sub {
+	font-size: 0.76rem;
+	color: var(--color-text-muted);
+}
+
+.emp-list-inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+}
+
+.emp-pill-link {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.16rem 0.55rem;
+	border-radius: var(--radius-pill);
+	background-color: var(--color-bg);
+	border: 1px solid var(--color-border);
+	color: var(--color-text-secondary);
+	font-size: 0.78rem;
+	font-weight: 500;
+	transition:
+		border-color 0.12s ease,
+		color 0.12s ease,
+		background-color 0.12s ease;
+}
+
+.emp-pill-link:hover {
+	border-color: var(--color-primary);
+	background-color: var(--color-primary-soft);
+	color: var(--color-primary-hover);
+}
+
+.detail-notes {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	max-width: 24rem;
+	font-size: 0.84rem;
+}
+
+.tfoot-total td {
+	background-color: var(--color-primary-soft);
+	color: var(--color-brand-dark);
+	font-weight: 700;
+	border-top: 2px solid var(--color-primary-subdued);
+	border-bottom: none;
+}
+
+/* ============================================================================
    Respetar prefers-reduced-motion (Web Interface Guidelines)
    ============================================================================ */
 
